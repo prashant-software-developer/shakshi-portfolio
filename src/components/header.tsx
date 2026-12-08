@@ -9,7 +9,7 @@ export function Logo() {
     <a href="#top" className="flex items-center gap-2.5 text-[15px] font-normal text-ink">
       <span
         aria-hidden
-        className="grid size-6 place-items-center bg-brand text-[13px] font-medium leading-none text-white"
+        className="grid size-6 place-items-center rounded-[6px] bg-brand text-[13px] font-medium leading-none text-white"
       >
         S
       </span>
@@ -38,11 +38,11 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white/90 backdrop-blur transition-[border-color] ${
+      className={`sticky top-0 z-50 bg-white/80 backdrop-blur-xl transition-[border-color] ${
         scrolled || open ? "border-b border-line" : "border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between px-5 sm:h-[72px] sm:px-8">
+      <div className="wrap flex h-16 items-center justify-between">
         <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
@@ -57,7 +57,7 @@ export function Header() {
           ))}
           <a
             href="#contact"
-            className="inline-flex h-10 items-center bg-brand px-4 text-sm font-medium text-white transition-colors hover:bg-brand-dark"
+            className="inline-flex h-9 items-center rounded-full bg-brand px-4 text-[13px] font-medium text-white transition-colors hover:bg-brand-dark"
           >
             Get in touch
           </a>
@@ -77,7 +77,7 @@ export function Header() {
 
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-line bg-white md:hidden">
-          <ul className="mx-auto flex max-w-[1120px] flex-col px-5 py-3 sm:px-8">
+          <ul className="wrap flex flex-col py-3">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
@@ -93,7 +93,7 @@ export function Header() {
               <a
                 href="#contact"
                 onClick={() => setOpen(false)}
-                className="flex h-11 items-center justify-center bg-brand text-sm font-medium text-white"
+                className="flex h-11 items-center justify-center rounded-full bg-brand text-sm font-medium text-white"
               >
                 Get in touch
               </a>

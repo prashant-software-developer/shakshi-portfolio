@@ -1,17 +1,5 @@
 import type { ReactNode } from "react";
 
-export function Container({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={`mx-auto w-full max-w-[1120px] px-5 sm:px-8 ${className}`}>{children}</div>
-  );
-}
-
 export function Eyebrow({
   children,
   dot = false,
@@ -22,33 +10,57 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <p
-      className={`flex items-center gap-2.5 text-xs uppercase tracking-[0.1em] text-muted ${className}`}
-    >
-      {dot && <span aria-hidden className="inline-block size-2 bg-brand" />}
+    <p className={`flex items-center gap-2.5 text-xs uppercase tracking-[0.12em] text-muted ${className}`}>
+      {dot && <span aria-hidden className="inline-block size-2 rounded-[2px] bg-brand" />}
       {children}
     </p>
   );
 }
 
-/** A section: small label on the left, content on the right (stacked on mobile). */
-export function Section({
+/** Section heading: eyebrow, title with a blue accent, optional intro on the right. */
+export function SectionHead({
   id,
-  label,
-  children,
+  eyebrow,
+  lead,
+  accent,
+  intro,
 }: {
   id: string;
-  label: string;
-  children: ReactNode;
+  eyebrow: string;
+  lead: string;
+  accent: string;
+  intro?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-label`} className="border-t border-line">
-      <Container className="grid gap-8 py-16 sm:py-24 md:grid-cols-[200px_1fr] md:gap-12">
-        <h2 id={`${id}-label`} className="text-xs uppercase tracking-[0.1em] text-muted md:pt-2">
-          {label}
+    <div className="head-gap grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
+      <div>
+        <Eyebrow className="mb-5">{eyebrow}</Eyebrow>
+        <h2
+          id={id}
+          className="text-[2.25rem] font-light leading-[1.08] tracking-[-0.03em] text-ink md:text-[3rem]"
+        >
+          {lead} <span className="text-brand">{accent}</span>
         </h2>
-        <div>{children}</div>
-      </Container>
+      </div>
+      {intro && <p className="max-w-[30rem] text-[17px] leading-[1.65] text-muted md:pb-2">{intro}</p>}
+    </div>
+  );
+}
+
+export function Section({
+  id,
+  labelledBy,
+  children,
+  className = "",
+}: {
+  id: string;
+  labelledBy: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section id={id} aria-labelledby={labelledBy} className={`section-y ${className}`}>
+      <div className="wrap">{children}</div>
     </section>
   );
 }

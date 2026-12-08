@@ -9,14 +9,48 @@
   --color-ink: #191c24;
   --color-ink-soft: #3a3f4b;
   --color-muted: #6c717f;
-  --color-line: #e5e7ec;
+  --color-faint: #9aa0ad;
+  --color-line: #e6e8ed;
   --color-line-strong: #d4d7de;
-  --color-panel: #f2f3f6;
-  --color-panel-deep: #e9ebf0;
+  --color-panel: #f5f6f8;
   --color-brand: #205ff3;
   --color-brand-dark: #1849c4;
-  --color-brand-soft: #e8eefe;
-  --color-ok: #14915b;
+  --color-brand-soft: #e9effe;
+}
+
+/*
+  One spacing system for the whole page:
+  - .wrap       page width and side gutters
+  - .section-y  vertical rhythm between sections
+  - .head-gap   space between a section heading and its content
+  - cards use p-8 / md:p-10 and gap-5 / md:gap-6 everywhere
+*/
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1120px;
+    padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+  }
+  .section-y {
+    padding-block: 6.5rem;
+  }
+  .head-gap {
+    margin-bottom: 3.5rem;
+  }
+  @media (min-width: 768px) {
+    .section-y {
+      padding-block: 9rem;
+    }
+    .head-gap {
+      margin-bottom: 4.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-y {
+      padding-block: 10.5rem;
+    }
+  }
 }
 
 :root {
@@ -25,7 +59,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 72px;
 }
 
 body {
@@ -46,6 +80,33 @@ body {
   outline-offset: 3px;
 }
 
+/* Signal travelling along the hero pipeline */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.flow {
+  animation: flow 1.6s linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise-2 {
+  animation-delay: 0.15s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -57,22 +118,4 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Gentle rise-in for the hero */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.rise-2 {
-  animation-delay: 0.12s;
 }
