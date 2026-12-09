@@ -17,11 +17,12 @@ export const site = {
   },
 };
 
+// Absolute paths so the header works from blog pages too.
 export const nav = [
-  { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
-  { label: "Experience", href: "#experience" },
-  { label: "About", href: "#about" },
+  { label: "Work", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Writing", href: "/blog" },
+  { label: "About", href: "/#about" },
 ];
 
 export const stats = [
@@ -61,7 +62,7 @@ export const capabilities = [
 export const process = [
   {
     art: "frame",
-    title: "Frame",
+    title: "Frame the task",
     body: "Pick a real problem an engineer would meet in a terminal. Write one instruction with exactly one reading of done.",
   },
   {
@@ -134,12 +135,24 @@ export const projects = [
   },
 ] as const;
 
-export const experience = [
+export const experience: {
+  role: string;
+  org: string;
+  orgUrl?: string;
+  period: string;
+  current: boolean;
+  glyph: "team" | "terminal" | "code";
+  tags: string[];
+  points: string[];
+}[] = [
   {
     role: "Co-founder",
     org: "FynoLabs",
     orgUrl: "https://fynolabs.si",
     period: "2026 – Present",
+    current: true,
+    glyph: "team",
+    tags: ["Expert sourcing", "Partner delivery", "Product studio"],
     points: [
       "Run expert sourcing, screening and onboarding for our AI training work.",
       "Coordinate partner projects: contributor access, deadlines and quality checks.",
@@ -150,6 +163,9 @@ export const experience = [
     role: "AI Trainer, Terminal-Bench",
     org: "AI evaluation contract · Remote",
     period: "May 2026 – Present",
+    current: true,
+    glyph: "terminal",
+    tags: ["Terminal-Bench", "PaperBench", "Agent benchmarking", "Docker"],
     points: [
       "Authored about 110 Terminal-Bench tasks, each with an instruction, automated tests and an oracle solution. About 100 were accepted.",
       "Benchmarked LLM agents in sandboxed terminal environments.",
@@ -159,7 +175,10 @@ export const experience = [
   {
     role: "Software Developer, LLM training",
     org: "AI evaluation contract · Remote",
-    period: "Feb – May 2026",
+    period: "Feb 2026 – May 2026",
+    current: false,
+    glyph: "code",
+    tags: ["LLM evaluation", "Code generation", "Bug fixing", "Prompting"],
     points: [
       "Trained and evaluated LLMs on software-engineering scenarios.",
       "Wrote prompts for reasoning, code generation and bug fixing, then graded the output for correctness.",
@@ -169,10 +188,19 @@ export const experience = [
 ];
 
 export const toolkit = [
-  { group: "Models and frameworks", items: "LLMs, Google Gemini, LangChain, Hugging Face, prompt engineering" },
+  {
+    group: "Models and frameworks",
+    items: "LLMs, Google Gemini, LangChain, Hugging Face, prompt engineering",
+  },
   { group: "Retrieval and agents", items: "RAG, ChromaDB, AI agents, multi-agent systems" },
-  { group: "Evaluation", items: "Terminal-Bench, PaperBench, test scripts, oracle solutions, response grading" },
-  { group: "Languages and back end", items: "Python, TypeScript, Node.js, Express, WebSockets, PostgreSQL, MongoDB, Prisma, Redis" },
+  {
+    group: "Evaluation",
+    items: "Terminal-Bench, PaperBench, test scripts, oracle solutions, response grading",
+  },
+  {
+    group: "Languages and back end",
+    items: "Python, TypeScript, Node.js, Express, WebSockets, PostgreSQL, MongoDB, Prisma, Redis",
+  },
   { group: "Front end", items: "React, Next.js, Redux, React Flow, shadcn/ui, Streamlit, Figma" },
   { group: "Cloud and tools", items: "AWS (EC2, S3), Docker, Git, CI/CD, Postman, Cursor" },
 ];

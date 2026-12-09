@@ -14,6 +14,11 @@ const base = {
   "aria-hidden": true,
 };
 
+export const IconArrowRight = (p: P) => (
+  <svg {...base} width={16} height={16} {...p}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
 
 export const IconArrowUpRight = (p: P) => (
   <svg {...base} width={16} height={16} {...p}>

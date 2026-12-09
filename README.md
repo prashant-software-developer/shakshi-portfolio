@@ -8,9 +8,9 @@ Live at [shakshi.fynolabs.si](https://shakshi.fynolabs.si).
 
 ## Edit the content
 
-All the text lives in `src/content/site.ts`: capabilities, projects, process, experience, toolkit and links. Illustrations are in `src/components/art.tsx`; spacing rules are at the top of `src/app/globals.css`. Change it there and push; Vercel redeploys on every push to `main`.
+All the home page text lives in `src/content/site.ts`: capabilities, projects, process, experience, toolkit and links. Blog posts live in `src/content/posts.ts` (add a post object and it gets its own page, share image, sitemap entry and RSS item). Illustrations are in `src/components/art.tsx`; spacing rules are at the top of `src/app/globals.css`. Change it there and push; Vercel redeploys on every push to `main`.
 
-The photo is `public/shakshi-patel.jpg`. The social preview image and favicon are generated from `src/app/opengraph-image.tsx` and `src/app/icon.tsx`.
+The photo is `public/shakshi-patel.jpg`. The favicon is `src/app/icon.svg` (ink diamond with a blue core, same family as the other FynoLabs team sites). Share images are generated from `src/app/opengraph-image.tsx` and `src/app/blog/[slug]/opengraph-image.tsx`.
 
 ## Run locally
 
@@ -25,9 +25,9 @@ npm run lint
 
 ```
 src/
-  app/          layout, page, metadata routes (OG image, icons, sitemap, robots)
+  app/          home, blog (/blog, /blog/[slug], /blog/rss.xml), metadata routes
   components/   header, illustrations (art.tsx), icons, layout helpers
-  content/      site.ts, all copy and links
+  content/      site.ts (home copy), posts.ts (blog)
   assets/fonts/ Inter Tight (self-hosted)
 public/         photo
 ```

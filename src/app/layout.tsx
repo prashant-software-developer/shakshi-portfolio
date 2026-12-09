@@ -31,7 +31,10 @@ export const metadata: Metadata = {
     "FynoLabs",
     "Lucknow",
   ],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": [{ url: "/blog/rss.xml", title: "Writing · Shakshi Patel" }] },
+  },
   openGraph: {
     type: "profile",
     url: site.url,
