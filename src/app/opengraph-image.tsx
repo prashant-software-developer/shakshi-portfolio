@@ -73,7 +73,7 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", gap: 40, fontSize: 21, color: "#6c717f" }}>
           <span>Co-founder, FynoLabs</span>
           <span>100+ Terminal-Bench tasks</span>
-          <span style={{ color: B }}>shakshi.fynolabs.si</span>
+          <span style={{ color: B }}>shakshi.si</span>
         </div>
       </div>
 

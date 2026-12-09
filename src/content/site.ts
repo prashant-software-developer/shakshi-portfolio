@@ -3,7 +3,7 @@
 // public benchmarks (Terminal-Bench, PaperBench) are named.
 
 export const site = {
-  url: "https://shakshi.fynolabs.si",
+  url: "https://shakshi.si",
   name: "Shakshi Patel",
   title: "Shakshi Patel · AI Engineer",
   description:

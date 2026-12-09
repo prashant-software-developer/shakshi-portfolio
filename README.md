@@ -2,7 +2,7 @@
 
 Personal site for Shakshi Patel, AI engineer and co-founder of FynoLabs.
 
-Live at [shakshi.fynolabs.si](https://shakshi.fynolabs.si).
+Live at [shakshi.si](https://shakshi.si). The old address shakshi.fynolabs.si redirects there (308, path kept), and www.shakshi.si redirects to the bare domain.
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · deployed on Vercel
 

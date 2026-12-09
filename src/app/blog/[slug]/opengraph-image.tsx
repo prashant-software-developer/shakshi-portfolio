@@ -75,7 +75,7 @@ export default async function PostImage({ params }: { params: Promise<{ slug: st
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 21, color: "#6c717f" }}>
         <span>AI engineer · co-founder, FynoLabs</span>
-        <span style={{ color: B }}>shakshi.fynolabs.si/blog</span>
+        <span style={{ color: B }}>shakshi.si/blog</span>
       </div>
     </div>,
     { ...size, fonts },
