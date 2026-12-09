@@ -196,7 +196,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           <h2 id="more-title" className="text-[1.65rem] font-light tracking-[-0.02em] text-ink">
             More writing
           </h2>
-          <ul className="mt-8 grid gap-5 md:grid-cols-2 md:gap-6">
+          <ul className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
             {others.map((p) => (
               <li key={p.slug} className="flex">
                 <PostCard post={p} />

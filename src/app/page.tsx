@@ -132,12 +132,12 @@ export default function Home() {
             accent="end to end."
             intro="From the first prompt to the product around it, and the evaluation that shows whether it actually works."
           />
-          <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
+          <ul className="grid gap-6 md:grid-cols-2 md:gap-8">
             {capabilities.map((c) => {
               const Art = capabilityArt[c.art];
               return (
                 <li key={c.title} className="flex flex-col overflow-hidden rounded-[28px] border border-line">
-                  <ArtPanel className="h-56 md:h-64" inset="inset-8">
+                  <ArtPanel className="h-60 md:h-72">
                     <Art />
                   </ArtPanel>
                   <div className="flex flex-1 flex-col p-8 md:p-10">
@@ -165,12 +165,12 @@ export default function Home() {
 
           {/* Featured */}
           <article className="grid overflow-hidden rounded-[28px] border border-line md:grid-cols-2">
-            <div className="dots flex items-center justify-center p-6 md:p-10">
-              <div className="aspect-[4/3] w-full max-w-[460px]">
+            <div className="dots flex items-center justify-center p-10 md:p-16">
+              <div className="aspect-[4/3] w-full max-w-[400px]">
                 <FeaturedArt />
               </div>
             </div>
-            <div className="flex flex-col justify-center p-8 md:p-12">
+            <div className="flex flex-col justify-center p-8 md:p-14">
               <Eyebrow>{featured.kind}</Eyebrow>
               <h3 className="mt-4 text-[2rem] font-light leading-tight tracking-[-0.025em] text-ink">
                 {featured.name}
@@ -184,7 +184,7 @@ export default function Home() {
           </article>
 
           {/* The rest */}
-          <ul className="mt-5 grid gap-5 md:mt-6 md:gap-6 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-6 md:mt-8 md:gap-8 lg:grid-cols-3">
             {more.map((p) => {
               const Art = projectArt[p.art];
               return (
@@ -192,13 +192,13 @@ export default function Home() {
                   <ArtPanel className="aspect-[4/3]">
                     <Art />
                   </ArtPanel>
-                  <div className="flex flex-1 flex-col p-8">
+                  <div className="flex flex-1 flex-col p-8 md:p-10">
                     <Eyebrow>{p.kind}</Eyebrow>
                     <h3 className="mt-3 text-[1.5rem] font-light leading-tight tracking-[-0.02em] text-ink">
                       {p.name}
                     </h3>
                     <p className="mt-3 text-[15px] leading-[1.65] text-ink-soft">{p.summary}</p>
-                    <ul className="mt-5 space-y-2 border-t border-line pt-5">
+                    <ul className="mt-6 space-y-3 border-t border-line pt-6">
                       {p.built.map((b) => (
                         <li key={b} className="relative pl-4 text-[14px] leading-[1.6] text-muted">
                           <span
@@ -268,7 +268,7 @@ export default function Home() {
             accent="worked."
             intro="AI evaluation and LLM training since early 2026, and co-founder at FynoLabs."
           />
-          <ol className="grid gap-5 md:gap-6">
+          <ol className="grid gap-6 md:gap-8">
             {experience.map((e) => {
               const Glyph = roleGlyph[e.glyph];
               return (
@@ -322,7 +322,7 @@ export default function Home() {
             accent="building and testing AI."
             intro="What I've learned from writing benchmark tasks, grading model output and shipping LLM features."
           />
-          <ul className="grid gap-5 md:gap-6 lg:grid-cols-3">
+          <ul className="grid gap-6 md:gap-8 lg:grid-cols-3">
             {posts.map((p) => (
               <li key={p.slug} className="flex">
                 <PostCard post={p} />

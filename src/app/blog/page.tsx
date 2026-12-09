@@ -57,7 +57,7 @@ export default function BlogIndex() {
             </p>
           </div>
 
-          <ul className="mt-16 grid gap-5 md:mt-20 md:gap-6 lg:grid-cols-3">
+          <ul className="mt-16 grid gap-6 md:mt-20 md:gap-8 lg:grid-cols-3">
             {posts.map((p) => (
               <li key={p.slug} className="flex">
                 <PostCard post={p} headingLevel="h2" />

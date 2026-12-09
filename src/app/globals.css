@@ -24,7 +24,8 @@
   - .section-y  vertical rhythm between sections
   - .head-gap   space between a section heading and its content
   - .dots       dotted panel behind every illustration
-  - cards: radius 28px, padding p-8 / md:p-10, gaps gap-5 / md:gap-6
+  - cards: radius 28px, padding p-8 / md:p-10, gaps gap-6 / md:gap-8,
+    drawings inset 8 / md:10 inside their dotted panel
 */
 @layer components {
   .wrap {

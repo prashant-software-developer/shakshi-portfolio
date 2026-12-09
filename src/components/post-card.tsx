@@ -13,7 +13,7 @@ export function PostCard({ post, headingLevel = "h3" }: { post: Post; headingLev
       <ArtPanel className="aspect-[4/3]">
         <Art />
       </ArtPanel>
-      <div className="flex flex-1 flex-col p-8">
+      <div className="flex flex-1 flex-col p-8 md:p-10">
         <p className="text-xs uppercase tracking-[0.12em] text-muted">
           <time dateTime={post.date}>{formatDate(post.date)}</time> · {readingMinutes(post)} min read
         </p>

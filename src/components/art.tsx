@@ -719,7 +719,7 @@ export const postArtBySlug = { checklist: ArtChecklist, cite: ArtCite, rubric: A
 export function ArtPanel({
   children,
   className = "",
-  inset = "inset-6",
+  inset = "inset-8 md:inset-10",
 }: {
   children: ReactNode;
   className?: string;
