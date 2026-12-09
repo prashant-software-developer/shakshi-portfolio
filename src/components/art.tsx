@@ -56,7 +56,7 @@ function Doc({
   lines?: number;
   accent?: number;
 }) {
-  const lens = [0.7, 0.85, 0.55, 0.75, 0.6, 0.8];
+  const lens = [0.7, 0.85, 0.55, 0.75, 0.6, 0.8, 0.65, 0.5];
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={4} fill={W} stroke={G} {...sw} />
@@ -66,13 +66,18 @@ function Doc({
             key={i}
             x={x + 10}
             y={y + 15 + i * 13}
-            width={(w - 20) * lens[i]}
+            width={(w - 20) * lens[i % lens.length]}
             height={5}
             rx={1}
             fill={B}
           />
         ) : (
-          <path key={i} d={`M${x + 10} ${y + 17.5 + i * 13}h${(w - 20) * lens[i]}`} stroke={G} {...sw} />
+          <path
+            key={i}
+            d={`M${x + 10} ${y + 17.5 + i * 13}h${(w - 20) * lens[i % lens.length]}`}
+            stroke={G}
+            {...sw}
+          />
         ),
       )}
     </g>
@@ -720,14 +725,16 @@ export function ArtPanel({
   children,
   className = "",
   inset = "inset-8 md:inset-10",
+  innerClassName = "",
 }: {
   children: ReactNode;
   className?: string;
   inset?: string;
+  innerClassName?: string;
 }) {
   return (
     <div className={`dots relative overflow-hidden ${className}`}>
-      <div className={`absolute ${inset}`}>{children}</div>
+      <div className={`absolute ${inset} ${innerClassName}`}>{children}</div>
     </div>
   );
 }

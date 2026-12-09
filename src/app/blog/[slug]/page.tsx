@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtPanel } from "@/components/art";
@@ -142,9 +143,18 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       <main id="main" className="pb-24 pt-14 md:pb-32 md:pt-20">
         <article>
           <header className="wrap">
-            <div className="mx-auto max-w-[680px]">
-              <Link href="/blog" className="text-[14px] text-muted hover:text-ink">
-                ← All writing
+            <div className="rise mx-auto max-w-[680px]">
+              <Link
+                href="/blog"
+                className="group inline-flex items-center gap-1.5 text-[14px] text-muted hover:text-ink"
+              >
+                <span
+                  aria-hidden
+                  className="inline-block transition-transform duration-300 group-hover:-translate-x-[3px]"
+                >
+                  ←
+                </span>
+                All writing
               </Link>
               <p className="mt-10 text-xs uppercase tracking-[0.12em] text-muted">
                 <time dateTime={post.date}>{formatDate(post.date)}</time> · {readingMinutes(post)} min read
@@ -162,7 +172,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               </ul>
             </div>
             <ArtPanel
-              className="mx-auto mt-12 aspect-[16/9] max-w-[960px] rounded-[28px] md:mt-16"
+              className="rise rise-2 mx-auto mt-12 aspect-[16/9] max-w-[960px] rounded-[28px] md:mt-16"
               inset="inset-6 md:inset-12"
             >
               <Art />
@@ -197,8 +207,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             More writing
           </h2>
           <ul className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
-            {others.map((p) => (
-              <li key={p.slug} className="flex">
+            {others.map((p, i) => (
+              <li key={p.slug} data-reveal style={{ "--d": `${i * 90}ms` } as CSSProperties} className="flex">
                 <PostCard post={p} />
               </li>
             ))}

@@ -23,13 +23,13 @@ export default function NotFound() {
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex h-12 items-center rounded-full bg-brand px-6 text-[15px] font-medium text-white transition-colors hover:bg-brand-dark"
+            className="press inline-flex h-12 items-center rounded-full bg-brand px-6 text-[15px] font-medium text-white hover:bg-brand-dark"
           >
             Back to home
           </Link>
           <Link
             href="/blog"
-            className="inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium text-ink transition-colors hover:bg-panel"
+            className="press inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium text-ink hover:bg-panel"
           >
             Read the writing
           </Link>

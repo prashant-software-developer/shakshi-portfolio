@@ -116,9 +116,78 @@ body {
   animation-delay: 0.15s;
 }
 
+/*
+  Scroll reveal. Elements with data-reveal fade up when they enter the
+  viewport (src/components/reveal.tsx). Only active once the boot script adds
+  .js, so content is always visible without JavaScript.
+  Optional stagger: style={{ "--d": "120ms" }}.
+*/
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-visible,
+.reveal-all [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Shared motion: buttons press, arrows nudge, clickable cards lift */
+.press {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+.nudge {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.group:hover .nudge,
+.group:focus-visible .nudge {
+  transform: translateX(3px);
+}
+.group:hover .nudge-up,
+.group:focus-visible .nudge-up {
+  transform: translate(2px, -2px);
+}
+.lift {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.lift:hover,
+.lift:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -28px rgba(25, 28, 36, 0.28);
+}
+.zoom {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.group:hover .zoom {
+  transform: scale(1.04);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .lift:hover,
+  .lift:focus-within,
+  .group:hover .zoom,
+  .group:hover .nudge {
+    transform: none;
   }
   *,
   *::before,

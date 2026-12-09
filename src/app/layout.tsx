@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Reveal } from "@/components/reveal";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -58,10 +59,25 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+// Runs before first paint: turns on scroll-reveal styles, and reveals everything
+// after 3s if the reveal script has not started (slow or failed JavaScript).
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!d.dataset.revealReady)d.classList.add('reveal-all')},3000)})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${interTight.variable} antialiased`}>
-      <body className="min-h-dvh bg-white text-ink">{children}</body>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${interTight.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
+      <body className="min-h-dvh bg-white text-ink">
+        {children}
+        <Reveal />
+      </body>
     </html>
   );
 }

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArtPanel, capabilityArt, HeroArt, processArt, projectArt, roleGlyph } from "@/components/art";
@@ -35,7 +36,10 @@ const personJsonLd = {
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const pill =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-colors";
+  "press inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium";
+
+/** Stagger delay for scroll-reveal items in a row. */
+const stagger = (i: number) => ({ "--d": `${(i % 4) * 90}ms` }) as CSSProperties;
 
 function Bullets({ items }: { items: readonly string[] }) {
   return (
@@ -110,6 +114,8 @@ export default function Home() {
               {stats.map((s, i) => (
                 <div
                   key={s.label}
+                  data-reveal
+                  style={stagger(i)}
                   className={`px-2 text-center md:px-6 ${i > 0 ? "md:border-l md:border-line" : ""}`}
                 >
                   <dt className="sr-only">{s.label}</dt>
@@ -133,10 +139,15 @@ export default function Home() {
             intro="From the first prompt to the product around it, and the evaluation that shows whether it actually works."
           />
           <ul className="grid gap-6 md:grid-cols-2 md:gap-8">
-            {capabilities.map((c) => {
+            {capabilities.map((c, i) => {
               const Art = capabilityArt[c.art];
               return (
-                <li key={c.title} className="flex flex-col overflow-hidden rounded-[28px] border border-line">
+                <li
+                  key={c.title}
+                  data-reveal
+                  style={stagger(i % 2)}
+                  className="flex flex-col overflow-hidden rounded-[28px] border border-line"
+                >
                   <ArtPanel className="h-60 md:h-72">
                     <Art />
                   </ArtPanel>
@@ -164,7 +175,10 @@ export default function Home() {
           />
 
           {/* Featured */}
-          <article className="grid overflow-hidden rounded-[28px] border border-line md:grid-cols-2">
+          <article
+            data-reveal
+            className="grid overflow-hidden rounded-[28px] border border-line md:grid-cols-2"
+          >
             <div className="dots flex items-center justify-center p-10 md:p-16">
               <div className="aspect-[4/3] w-full max-w-[400px]">
                 <FeaturedArt />
@@ -185,10 +199,15 @@ export default function Home() {
 
           {/* The rest */}
           <ul className="mt-6 grid gap-6 md:mt-8 md:gap-8 lg:grid-cols-3">
-            {more.map((p) => {
+            {more.map((p, i) => {
               const Art = projectArt[p.art];
               return (
-                <li key={p.name} className="flex flex-col overflow-hidden rounded-[28px] border border-line">
+                <li
+                  key={p.name}
+                  data-reveal
+                  style={stagger(i)}
+                  className="flex flex-col overflow-hidden rounded-[28px] border border-line"
+                >
                   <ArtPanel className="aspect-[4/3]">
                     <Art />
                   </ArtPanel>
@@ -219,9 +238,9 @@ export default function Home() {
           <a
             href={site.links.github}
             {...ext}
-            className="mt-10 inline-flex items-center gap-1.5 text-[15px] text-brand hover:underline"
+            className="group mt-10 inline-flex items-center gap-1.5 text-[15px] text-brand hover:underline"
           >
-            More on GitHub <IconArrowUpRight />
+            More on GitHub <IconArrowUpRight className="nudge nudge-up" />
           </a>
         </Section>
 
@@ -238,7 +257,7 @@ export default function Home() {
             {process.map((s, i) => {
               const Art = processArt[s.art];
               return (
-                <li key={s.title}>
+                <li key={s.title} data-reveal style={stagger(i)}>
                   <ArtPanel className="h-44 rounded-[24px]" inset="inset-4">
                     <Art />
                   </ArtPanel>
@@ -253,9 +272,9 @@ export default function Home() {
           </ol>
           <Link
             href="/blog/writing-terminal-bench-tasks"
-            className="mt-12 inline-flex items-center gap-1.5 text-[15px] text-brand hover:underline"
+            className="group mt-12 inline-flex items-center gap-1.5 text-[15px] text-brand hover:underline"
           >
-            Read the full write-up <IconArrowRight />
+            Read the full write-up <IconArrowRight className="nudge" />
           </Link>
         </Section>
 
@@ -274,6 +293,7 @@ export default function Home() {
               return (
                 <li
                   key={e.role}
+                  data-reveal
                   className="grid gap-8 rounded-[28px] border border-line p-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:p-10"
                 >
                   <div>
@@ -323,17 +343,17 @@ export default function Home() {
             intro="What I've learned from writing benchmark tasks, grading model output and shipping LLM features."
           />
           <ul className="grid gap-6 md:gap-8 lg:grid-cols-3">
-            {posts.map((p) => (
-              <li key={p.slug} className="flex">
+            {posts.map((p, i) => (
+              <li key={p.slug} data-reveal style={stagger(i)} className="flex">
                 <PostCard post={p} />
               </li>
             ))}
           </ul>
           <Link
             href="/blog"
-            className="mt-10 inline-flex items-center gap-1.5 text-[15px] text-brand hover:underline"
+            className="group mt-10 inline-flex items-center gap-1.5 text-[15px] text-brand hover:underline"
           >
-            All posts <IconArrowRight />
+            All posts <IconArrowRight className="nudge" />
           </Link>
         </Section>
 
@@ -341,8 +361,8 @@ export default function Home() {
         <Section id="toolkit" labelledBy="toolkit-title" className="border-t border-line">
           <SectionHead id="toolkit-title" eyebrow="Toolkit" lead="What I" accent="work with." />
           <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {toolkit.map((g) => (
-              <div key={g.group} className="border-t border-line pt-6">
+            {toolkit.map((g, i) => (
+              <div key={g.group} data-reveal style={stagger(i % 3)} className="border-t border-line pt-6">
                 <dt className="text-[16px] text-ink">{g.group}</dt>
                 <dd className="mt-2 text-[15px] leading-[1.7] text-muted">{g.items}</dd>
               </div>
@@ -352,7 +372,7 @@ export default function Home() {
 
         {/* ── About ── */}
         <Section id="about" labelledBy="about-title" className="border-t border-line">
-          <div className="grid gap-12 md:grid-cols-[220px_1fr] md:gap-16">
+          <div data-reveal className="grid gap-12 md:grid-cols-[220px_1fr] md:gap-16">
             <div className="flex items-center gap-4 md:flex-col md:items-start">
               <Image
                 src="/shakshi-patel.jpg"
@@ -408,7 +428,7 @@ export default function Home() {
         {/* ── Contact ── */}
         <section id="contact" aria-labelledby="contact-title" className="pb-24 md:pb-32">
           <div className="wrap">
-            <div className="dots rounded-[32px] px-6 py-20 text-center md:px-16 md:py-28">
+            <div data-reveal className="dots rounded-[32px] px-6 py-20 text-center md:px-16 md:py-28">
               <Eyebrow dot className="justify-center">
                 Get in touch
               </Eyebrow>
@@ -431,9 +451,9 @@ export default function Home() {
                 <a
                   href={site.links.linkedin}
                   {...ext}
-                  className={`${pill} bg-white text-ink hover:bg-white/70`}
+                  className={`group ${pill} bg-white text-ink hover:bg-white/70`}
                 >
-                  LinkedIn <IconArrowUpRight />
+                  LinkedIn <IconArrowUpRight className="nudge nudge-up" />
                 </a>
               </div>
               <p className="mt-6 text-[14px] text-muted">{site.email}</p>

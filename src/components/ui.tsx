@@ -32,7 +32,7 @@ export function SectionHead({
   intro?: string;
 }) {
   return (
-    <div className="head-gap grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
+    <div data-reveal className="head-gap grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
       <div>
         <Eyebrow className="mb-5">{eyebrow}</Eyebrow>
         <h2

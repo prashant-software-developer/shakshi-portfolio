@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { Header } from "@/components/header";
 import { PostCard } from "@/components/post-card";
 import { SiteFooter } from "@/components/site-footer";
@@ -44,7 +45,7 @@ export default function BlogIndex() {
       <Header />
       <main id="main" className="pb-24 pt-20 md:pb-32 md:pt-28">
         <div className="wrap">
-          <div className="mx-auto max-w-[760px] text-center">
+          <div className="rise mx-auto max-w-[760px] text-center">
             <Eyebrow dot className="mb-7 justify-center">
               Writing
             </Eyebrow>
@@ -58,8 +59,8 @@ export default function BlogIndex() {
           </div>
 
           <ul className="mt-16 grid gap-6 md:mt-20 md:gap-8 lg:grid-cols-3">
-            {posts.map((p) => (
-              <li key={p.slug} className="flex">
+            {posts.map((p, i) => (
+              <li key={p.slug} data-reveal style={{ "--d": `${i * 90}ms` } as CSSProperties} className="flex">
                 <PostCard post={p} headingLevel="h2" />
               </li>
             ))}
