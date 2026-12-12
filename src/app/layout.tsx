@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
+import { Analytics } from "@/components/analytics";
 import { Reveal } from "@/components/reveal";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -77,6 +79,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh bg-white text-ink">
         {children}
         <Reveal />
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );
