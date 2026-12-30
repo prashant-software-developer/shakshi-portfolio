@@ -135,6 +135,21 @@ export const projects = [
   },
 ] as const;
 
+// FynoLabs design concepts: made-up companies, shown at concepts.fynolabs.si. Pictures in public/concepts.
+export const conceptSets = [
+  { id: "move", name: "Made to move", count: 10, line: "AI and robotics companies. Every site has its own look, its own drawing and something you can try.", href: "https://concepts.fynolabs.si/move/" },
+  { id: "arcade", name: "Press start", count: 20, line: "Twenty companies, twenty kinds of nineties game. Every one of these websites can be played.", href: "https://concepts.fynolabs.si/arcade/" },
+  { id: "cyber", name: "On watch", count: 20, line: "Dark sites for cybersecurity agents, each with its own layout, drawing and a demo you can work.", href: "https://concepts.fynolabs.si/cyber/" },
+  { id: "print", name: "In print", count: 20, line: "SaaS landing pages in two spot inks on paper, each with a figure you can work.", href: "https://concepts.fynolabs.si/print/" },
+  { id: "halftone", name: "In halftone", count: 40, line: "One quiet system for forty data products, with a live chart and a drawing dithered in code.", href: "https://concepts.fynolabs.si/halftone/" },
+  { id: "marble", name: "In marble", count: 4, line: "Bright painted classical scenes, a serif headline and the product dashboard on screen.", href: "https://concepts.fynolabs.si/marble/" },
+  { id: "film", name: "On film", count: 20, line: "Dark glass landing pages, each built on one cinematic picture.", href: "https://concepts.fynolabs.si/film/" },
+  { id: "3d", name: "In three dimensions", count: 20, line: "Every laptop, phone and object is modelled and lit for its page.", href: "https://concepts.fynolabs.si/" },
+] as const;
+// "154 landing pages ... in eight sets": both numbers come from the list above, so the sentence cannot fall behind it.
+export const conceptTotal = conceptSets.reduce<number>((n, c) => n + c.count, 0);
+export const conceptSetsWord = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][conceptSets.length] ?? String(conceptSets.length);
+
 export const experience: {
   role: string;
   org: string;
