@@ -8,7 +8,7 @@ import { PostCard } from "@/components/post-card";
 import { SiteFooter } from "@/components/site-footer";
 import { Eyebrow, Section, SectionHead } from "@/components/ui";
 import { posts } from "@/content/posts";
-import { capabilities, experience, process, projects, site, stats, toolkit } from "@/content/site";
+import { capabilities, conceptSets, experience, process, projects, site, stats, toolkit } from "@/content/site";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -242,6 +242,44 @@ export default function Home() {
           >
             More on GitHub <IconArrowUpRight className="nudge nudge-up" />
           </a>
+        </Section>
+
+        <Section id="concepts" labelledBy="concepts-title" className="border-t border-line">
+          <SectionHead
+            id="concepts-title"
+            eyebrow="From the studio"
+            lead="FynoLabs"
+            accent="design concepts."
+            intro="144 landing pages for made-up companies, in eight sets, from the studio I co-founded. Each set has its own way of drawing, and every site opens in the browser."
+          />
+          <ul className="grid gap-6 md:grid-cols-2 md:gap-8">
+            {conceptSets.map((c, i) => (
+              <li key={c.id} data-reveal style={stagger(i)}>
+                <a
+                  href={c.href}
+                  {...ext}
+                  className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-line"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/concepts/${c.id}.webp`}
+                    alt={`${c.name}, a set of FynoLabs concept sites`}
+                    width={960}
+                    height={540}
+                    loading="lazy"
+                    className="aspect-[16/9] w-full border-b border-line object-cover"
+                  />
+                  <div className="flex flex-1 flex-col p-8 md:p-10">
+                    <Eyebrow>{c.count} sites</Eyebrow>
+                    <h3 className="mt-3 flex items-center gap-1.5 text-[1.5rem] font-light leading-tight tracking-[-0.02em] text-ink">
+                      {c.name} <IconArrowUpRight className="nudge nudge-up text-brand" />
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-ink-soft">{c.line}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         {/* ── Process ── */}
