@@ -8,7 +8,7 @@ import { PostCard } from "@/components/post-card";
 import { SiteFooter } from "@/components/site-footer";
 import { Eyebrow, Section, SectionHead } from "@/components/ui";
 import { posts } from "@/content/posts";
-import { capabilities, conceptSets, experience, process, projects, site, stats, toolkit } from "@/content/site";
+import { capabilities, conceptSets, conceptSetsWord, conceptTotal, experience, process, projects, site, stats, toolkit } from "@/content/site";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -250,7 +250,7 @@ export default function Home() {
             eyebrow="From the studio"
             lead="FynoLabs"
             accent="design concepts."
-            intro="144 landing pages for made-up companies, in eight sets, from the studio I co-founded. Each set has its own way of drawing, and every site opens in the browser."
+            intro={`${conceptTotal} landing pages for made-up companies, in ${conceptSetsWord} sets, from the studio I co-founded. Each set has its own way of drawing, and every site opens in the browser.`}
           />
           <ul className="grid gap-6 md:grid-cols-2 md:gap-8">
             {conceptSets.map((c, i) => (
